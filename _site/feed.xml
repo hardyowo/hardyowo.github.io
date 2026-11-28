@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8"?><feed xmlns="http://www.w3.org/2005/Atom" ><generator uri="https://jekyllrb.com/" version="3.10.0">Jekyll</generator><link href="http://localhost:4000/feed.xml" rel="self" type="application/atom+xml" /><link href="http://localhost:4000/" rel="alternate" type="text/html" /><updated>2026-09-20T17:51:07+00:00</updated><id>http://localhost:4000/feed.xml</id><title type="html">khnguyxn</title><subtitle>Khanh Nguyen&apos;s Personal Website</subtitle><author><name>Khanh Nguyen</name><email>khanh.nguyen@khnguyxn.eu</email></author><entry><title type="html">Outsmarting my Logic Lecturer</title><link href="http://localhost:4000/posts/2025/10/cool-countermodel-exam/" rel="alternate" type="text/html" title="Outsmarting my Logic Lecturer" /><published>2025-10-22T00:00:00+00:00</published><updated>2025-10-22T00:00:00+00:00</updated><id>http://localhost:4000/posts/2025/10/Blog1</id><content type="html" xml:base="http://localhost:4000/posts/2025/10/cool-countermodel-exam/"><![CDATA[<p>To be upfront, the title is clickbait. However, I did manage to solve a problem my logic lecturer did not intend for anyone to solve. How do I know that? He told me. Anyway, here is the problem.</p>
+
+<h2 id="the-problem">The Problem</h2>
+<p>Let \(T\) consist of \(\forall x \neg Rxx\), \(\forall x \forall y (Rxy \rightarrow  Ryx)\), \(\exists x \exists y\ x \neq y\), and, for each pair of natural numbers \(m,n &gt; 1\), the sentence</p>
+
+\[\forall u_1 \cdots \forall u_m \forall v_1 \cdots \forall v_n (A_{m,n}(u_1, \cdots, u_m, v_1, \cdots, v_n)\rightarrow \exists x B_{m,n}(x, u_1, \cdots, u_m, v_1, \cdots, v_n))\]
+
+<p>where \(A_{m,n}(u_1, \cdots, u_m, v_1, \cdots, v_n)\) is the conjunction of all inequalities</p>
+<ul>
+  <li>\(u_i \neq u_j\) for all \(1\leq i &lt; j \leq m\),</li>
+  <li>\(v_i \neq v_j\) for all \(1\leq i &lt; j \leq n\), and</li>
+  <li>\(u_i \neq v_j\) for all \(1\leq i \leq m\) and \(1\leq j \leq n\),</li>
+</ul>
+
+<p>and where \(B_{m,n}(x, u_1, \cdots, u_m, v_1, \cdots, v_n)\) is the conjunction of</p>
+
+<ul>
+  <li>\(x \neq u_i\) for all \(1\leq i \leq m\),</li>
+  <li>\(x \neq v_i\) for all \(1\leq i \leq n\),</li>
+  <li>\(Rxu_i\) for \(i=1,\cdots,m\), and</li>
+  <li>\(\neg Rxv_i\) for \(i=1,\cdots,n\).</li>
+</ul>
+
+<p>Let \(A\) be the sentence</p>
+
+\[\begin{align}
+\exists x_1 \exists x_2 \exists x_3 \exists x_4 \exists x_5( &amp;(x_1 \neq x_2 \land x_1 \neq x_3 \land x_1 \neq x_4\land x_1 \neq x_5 \land x_2 \neq x_3 \land \\
+&amp; x_2 \neq x_4 \land x_2 \neq x_5 \land x_3 \neq x_4 \land x_3 \neq x_5 \land x_4 \neq x_5)\land\\
+&amp; Rx_1x_2 \land Rx_2x_3 \land Rx_3x_4 \land Rx_4x_5 \land Rx_5x_1).
+\end{align}\]
+
+<p>Does \(T\) entail \(A\)? If yes, produce a proof in the first-order calculus. If not, produce a counter-model.</p>
+
+<h2 id="the-solution">The Solution</h2>
+
+<p>No, \(T\) does not entail \(A\). Let \(\mathfrak{M}\) be a model with the domain \(\{\alpha, \beta\}\) and the assignments \(a^{\mathfrak{M}} = \alpha, b^{\mathfrak{M}} = \beta\), and \(R^\mathfrak{M} = \{(\alpha, \beta), (\beta, \alpha)\}\). We show that \(\mathfrak{M}\) is a model such that \(\mathfrak{M}\models T\) but \(\mathfrak{M}\nvDash A\).</p>
+
+<p>First, we show that \(\mathfrak{M} \models \forall x \neg Rxx\). Recall that \(\mathfrak{M} \models \forall x \neg Rxx\) iff \(\mathfrak{M}' \models \neg Raa\) for all models \(\mathfrak{M}'\) that differ from \(\mathfrak{M}\) at most in the assignment of \(a\). Let \(\mathfrak{M}'\) be an arbitrary model that differs from \(\mathfrak{M}\) at most in the assignment of \(a\). Because there are only two ways to assign \(a\) an object, either \(\alpha\), or \(\beta\), there are only two ways \(\mathfrak{M}'\) could assign \(a\) an object. Let us consider each case in turn. First, \(a^{\mathfrak{M}'} = \alpha\). Because the ordered pair \((\alpha, \alpha)\) is not a member of \(R^\mathfrak{M} = R^{\mathfrak{M}'}\), \(\mathfrak{M}' \nvDash Raa\). Hence, \(\mathfrak{M}' \models \neg Raa\). Second, \(a^{\mathfrak{M}'} = \beta\). By the same line of reasoning <em>mutatis mutandis</em>, \(\mathfrak{M}' \models \neg Raa\). Hence, \(\mathfrak{M}' \models \neg Raa\); \(\mathfrak{M} \models \forall x \neg Rxx\).</p>
+
+<p>Second, we show that \(\mathfrak{M} \models \forall x \forall y (Rxy \rightarrow  Ryx)\). Recall that \(\mathfrak{M} \models \forall x \forall y (Rxy \rightarrow  Ryx)\) iff for all models \(\mathfrak{M}'\) that differ from \(\mathfrak{M}\) at most in the assignment of \(a,b\), \(\mathfrak{M}' \models (Rab \rightarrow  Rba)\). Recall further that given any model \(\mathfrak{N}\), \(\mathfrak{N} \models (Rab \rightarrow  Rba)\) iff \(\mathfrak{N} \nvDash Rab\) or \(\mathfrak{N} \models  Rba\). Now, let \(\mathfrak{M}'\) be an arbitrary model that differs from \(\mathfrak{M}\) at most in the assignment of \(a,b\). There are only four ways \(\mathfrak{M}'\) could assign \(a,b\) an object:</p>
+
+<ol>
+  <li>\(a^{\mathfrak{M}'} = b ^{\mathfrak{M}'} = \alpha\),</li>
+  <li>\(a^{\mathfrak{M}'} = b ^{\mathfrak{M}'} = \beta\),</li>
+  <li>\(a^{\mathfrak{M}'} = \alpha, b^{\mathfrak{M}'} = \beta\),</li>
+  <li>\(a^{\mathfrak{M}'} = \beta, b^{\mathfrak{M}'} = \alpha\).</li>
+</ol>
+
+<p>We consider each case in turn. Consider the first case, \(a^{\mathfrak{M}'} = b ^{\mathfrak{M}'} = \alpha\). Because \((\alpha, \alpha)\) is not a member of \(R^\mathfrak{M} = R^{\mathfrak{M}'}\), \(\mathfrak{M}' \nvDash Rab\). Hence, \(\mathfrak{M}' \models (Rab \rightarrow  Rba)\). The second case follows similarly. Consider the third case, \(a^{\mathfrak{M}'} = \alpha, b^{\mathfrak{M}'} = \beta\). Because \((\beta, \alpha)\) is a member of \(R^\mathfrak{M} = R^{\mathfrak{M}'}\), \(\mathfrak{M}' \models Rba\). Hence, \(\mathfrak{M}' \models (Rab \rightarrow  Rba)\). The fourth case follows similarly. From cases 1, 2, 3, and 4, we have exhausted all the possible assignments of \(a,b\) by \(\mathfrak{M}'\); \(\mathfrak{M}' \models (Rab \rightarrow  Rba)\). Hence, \(\mathfrak{M}' \models (Rab \rightarrow  Rba)\) for all such-and-such \(\mathfrak{M}'\); \(\mathfrak{M} \models \forall x \forall y (Rxy \rightarrow  Ryx)\).</p>
+
+<p>Third, we show that \(\mathfrak{M} \models \exists x \exists y\ x \neq y\). Recall that \(\mathfrak{M} \models \exists x \exists y\ x \neq y\) iff there is a model \(\mathfrak{M}'\) that differs from \(\mathfrak{M}\) at most in the assignment of \(a,b\) such that \(a \neq b\). We note that \(\mathfrak{M}\) differs from \(\mathfrak{M}\) at most in the assignment of \(a,b\); there is no difference in assignment. Further, we note that \(a^\mathfrak{M} \neq b^\mathfrak{M}\); \(\alpha \neq \beta\). Hence, there is a model \(\mathfrak{M}'\) that differs from \(\mathfrak{M}\) at most in the assignment of \(a,b\) such that \(a\neq b\); that model is \(\mathfrak{M}\).  Therefore, \(\mathfrak{M} \models \exists x \exists y\ x \neq y\).</p>
+
+<p>Fourth, we show that for all natural numbers \(m,n&gt;1\),</p>
+
+\[\mathfrak{M}\models\forall u_1 \cdots \forall u_m \forall v_1 \cdots \forall v_n (A_{m,n}(u_1, \cdots, u_m, v_1, \cdots, v_n)\rightarrow \exists x B_{m,n}(x, u_1, \cdots, u_m, v_1, \cdots, v_n)).\]
+
+<p>Let natural numbers \(m,n &gt; 1\) be arbitrary. We note that \(m + n &gt;2\). Recall that</p>
+
+\[\mathfrak{M}\models\forall u_1 \cdots \forall u_m \forall v_1 \cdots \forall v_n (A_{m,n}(u_1, \cdots, u_m, v_1, \cdots, v_n)\rightarrow \exists x B_{m,n}(x, u_1, \cdots, u_m, v_1, \cdots, v_n))\]
+
+<p>iff</p>
+
+\[\mathfrak{M}'\models (A_{m,n}(a, b, \cdots, c_{m+n-2})\rightarrow \exists x B_{m,n}(x, a, b, \cdots, c_{m+n-2}))\]
+
+<p>for all models \(\mathfrak{M}'\) that differ from \(\mathfrak{M}\) at most in the assignment of \(a,b,\cdots, c_{m+n-2}\). Let \(\mathfrak{M}'\) be an arbitrary model that differs from \(\mathfrak{M}\) at most in the assignment of \(a,b,\cdots, c_{m+n-2}\). We note that because there are only 2 objects in our domain and \(m+n &gt; 2\) constant symbols that \(\mathfrak{M}'\) must assign, there must be a natural number \(i\), \(1 \leq i \leq m+n-2\), such that either \(a^{\mathfrak{M}'} = b^{\mathfrak{M}'}\), \(a^{\mathfrak{M}'} = c_i^{\mathfrak{M}'}\), \(b^{\mathfrak{M}'} = c_i^{\mathfrak{M}'}\), or \(c_i^{\mathfrak{M}'} = c_j^{\mathfrak{M}'}\) for some \(j \neq i\) and \(1 \leq j \leq m+n-2\). This is true by the pigeonhole principle. Now, recall that</p>
+
+\[\mathfrak{M}'\models (A_{m,n}(a, b, \cdots, c_{m+n-2})\rightarrow \exists x B_{m,n}(x, a, b, \cdots, c_{m+n-2}))\]
+
+<p>iff</p>
+
+\[\mathfrak{M}'\nvDash A_{m,n}(a, b, \cdots, c_{m+n-2}) \text{ or } \mathfrak{M}'\models\exists x B_{m,n}(x, a, b, \cdots, c_{m+n-2}).\]
+
+<p>Because of the above fact that there must be at least two co-referential constants, \(\mathfrak{M}'\nvDash A_{m,n}(a, b, \cdots, c_{m+n-2})\); \(\mathfrak{M}'\models (A_{m,n}(a, b, \cdots, c_{m+n-2})\rightarrow \exists x B_{m,n}(x, a, b, \cdots, c_{m+n-2}))\). Hence, \(\mathfrak{M}\models\forall u_1 \cdots \forall u_m \forall v_1 \cdots \forall v_n (A_{m,n}(u_1, \cdots, u_m, v_1, \cdots, v_n)\rightarrow \exists x B_{m,n}(x, u_1, \cdots, u_m, v_1, \cdots, v_n)).\)</p>
+
+<p>From the above four points, \(\mathfrak{M} \models T\). Let us show that \(\mathfrak{M} \nvDash A\). Recall that \(\mathfrak{M} \nvDash A\) iff for all models \(\mathfrak{M}'\) that differ from \(\mathfrak{M}\) at most in the assignment of \(a,b,c,d,e\),</p>
+
+\[\mathfrak{M}' \nvDash a,b,c,d,e \text{ are mutually distinct} \land Rab \land Rbc \land Rcd \land Rde \land Rea.\]
+
+<p>Let \(\mathfrak{M}'\) be an arbitrary model that differs from \(\mathfrak{M}\) at most in the assignment of \(a,b,c,d,e\). By the same reasoning as in the fourth point, there must be a collision between at least 2 out of 5 constants listed. Hence, \(\mathfrak{M}' \nvDash a,b,c,d,e \text{ are mutually distinct}\); \(\mathfrak{M} \nvDash A\). Hence, \(\mathfrak{M}\models T\) but \(\mathfrak{M}\nvDash A\); \(T\nvDash A\). Q.E.D.</p>]]></content><author><name>Khanh Nguyen</name><email>khanh.nguyen@khnguyxn.eu</email></author><category term="logic" /><category term="writings" /><summary type="html"><![CDATA[To be upfront, the title is clickbait. However, I did manage to solve a problem my logic lecturer did not intend for anyone to solve. How do I know that? He told me. Anyway, here is the problem.]]></summary></entry></feed>

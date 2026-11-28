@@ -1,0 +1,142 @@
+---
+layout: compress
+---
+<!doctype html>
+<html lang="{{ site.locale | slice: 0,2 | default: 'en' }}">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>{% if page.title and page.url != '/' %}{{ page.title }} — {{ site.title }}{% else %}{{ site.title }}{% endif %}</title>
+    <meta name="description" content="{{ page.description | default: page.excerpt | default: site.description | strip_html | strip_newlines | truncate: 160 }}">
+
+    <meta property="og:site_name" content="{{ site.title }}">
+    <meta property="og:title" content="{% if page.title %}{{ page.title }}{% else %}{{ site.title }}{% endif %}">
+    <meta property="og:type" content="{% if page.date %}article{% else %}website{% endif %}">
+    <meta name="theme-color" content="#ffffff">
+
+    <link rel="icon" type="image/svg+xml" href="{{ '/images/favicon.svg' | relative_url }}">
+
+    <!-- Geist Sans -->
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/geist-sans@5/index.css">
+
+    <link rel="stylesheet" href="{{ '/assets/css/minimalissimo.css' | relative_url }}">
+
+    <!-- MathJax (sans-serif Fira font, body-matched size) -->
+    <script>
+      window.MathJax = { output: { font: 'mathjax-fira' }, chtml: { matchFontHeight: false } };
+    </script>
+    <script defer src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+  </head>
+
+  <body>
+    <span id="top"></span>
+    <input type="checkbox" id="nav-toggle" aria-hidden="true">
+
+    {% unless page.url == '/' %}
+    <header class="site-header">
+      <nav class="crumbs" aria-label="Breadcrumb">
+        <a href="{{ '/' | relative_url }}">{{ site.title }}</a>
+        {% if page.date %}
+          <span class="crumbs__sep">/</span>
+          <a href="{{ '/writings/' | relative_url }}">Writings</a>
+          <span class="crumbs__sep">/</span>
+          <a href="{{ page.url | relative_url }}" class="crumbs__current">{{ page.title }}</a>
+        {% elsif page.url != '/' and page.title %}
+          <span class="crumbs__sep">/</span>
+          <a href="{{ page.url | relative_url }}" class="crumbs__current">{{ page.title }}</a>
+        {% endif %}
+      </nav>
+      <div class="crumbs__date">{% if page.date %}{{ page.date | date: "%B %-d, %Y" }}{% endif %}</div>
+    </header>
+    {% endunless %}
+
+    <main class="container{% if page.url == '/' %} container--home{% endif %}">
+      {{ content }}
+    </main>
+
+    {% include footer-mini.html %}
+
+    <!-- Pop-up menu (grows up from the pill) -->
+    <div class="menu-pop" role="navigation" aria-label="Menu">
+      <a href="{{ '/' | relative_url }}"><span class="menu-pop__hl">Home</span></a>
+      {% for link in site.data.navigation.main %}
+        {% if link.url contains 'http' %}{% assign href = link.url %}{% else %}{% assign href = link.url | relative_url %}{% endif %}
+        <a href="{{ href }}"><span class="menu-pop__hl">{{ link.title }}</span></a>
+      {% endfor %}
+    </div>
+
+    <!-- Floating pill -->
+    <div class="dock" role="navigation" aria-label="Quick actions">
+      <a class="dock__side" href="#top" aria-label="Back to top" title="Back to top">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V6M6 12l6-6 6 6"/></svg>
+      </a>
+      <a class="dock__brand" href="{{ '/' | relative_url }}">{{ site.title }}</a>
+      <label class="dock__side dock__toggle" for="nav-toggle" aria-label="Toggle menu" title="Menu">
+        <svg class="ic-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M4 9h16M4 15h16"/></svg>
+        <svg class="ic-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </label>
+    </div>
+
+    <!-- Mermaid diagram support -->
+    <script type="module">
+      import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
+      mermaid.initialize({ startOnLoad: true, theme: 'neutral' });
+      await mermaid.run({ querySelector: 'code.language-mermaid' });
+    </script>
+
+    <!-- Le Corbusier card colours: deterministic red/yellow/blue, derived from
+         each post's URL so every visitor sees the same fixed arrangement — it
+         only changes when a post is added/removed or the grid reflows. The
+         choice is column-aware: neither the left neighbour nor the card
+         directly above ever shares a colour. -->
+    <script>
+      (function () {
+        var COLORS = ['card--red', 'card--yellow', 'card--blue', 'card--green'];
+        /* deterministic FNV-1a — same result for every visitor */
+        function hash(s) {
+          var h = 2166136261;
+          for (var i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); }
+          return h >>> 0;
+        }
+        function keyOf(card) {
+          var a = card.querySelector('a[href]');
+          return a ? a.pathname : (card.textContent || '').trim();
+        }
+
+        var lastCols = 0;
+        function colorize() {
+          var grids = document.querySelectorAll('.cards');
+          if (!grids.length) return;
+          var cols = getComputedStyle(grids[0]).gridTemplateColumns.split(' ').length;
+          if (cols === lastCols) return; /* only recompute when the layout changes */
+          lastCols = cols;
+
+          grids.forEach(function (grid) {
+            var cards = Array.prototype.slice.call(grid.querySelectorAll('.card'));
+            var assigned = [];
+            cards.forEach(function (card, i) {
+              var banned = {};
+              if (i % cols !== 0) banned[assigned[i - 1]] = true;   /* left neighbour */
+              if (i - cols >= 0) banned[assigned[i - cols]] = true; /* neighbour above */
+              var choices = COLORS.filter(function (c) { return !banned[c]; });
+              var pick = choices[hash(keyOf(card)) % choices.length];
+              COLORS.forEach(function (c) { card.classList.remove(c); });
+              card.classList.add(pick);
+              assigned[i] = pick;
+            });
+          });
+        }
+
+        /* This script sits at the end of <body>, so the cards already exist —
+           colour them now rather than waiting on DOMContentLoaded (which is
+           held up by deferred CDN scripts). */
+        colorize();
+        var t;
+        window.addEventListener('resize', function () { clearTimeout(t); t = setTimeout(colorize, 150); });
+      })();
+    </script>
+
+  </body>
+</html>
