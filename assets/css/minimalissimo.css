@@ -488,7 +488,9 @@ mjx-container { line-height: normal; }
    Input reset
    -------------------------------------------------------------------------- */
 
-#nav-toggle { position: absolute; opacity: 0; pointer-events: none; }
+/* fixed (not absolute) so clicking the menu label, which focuses this hidden
+   checkbox, does not scroll the page back up to where it sits at the top */
+#nav-toggle { position: fixed; top: 0; left: 0; opacity: 0; pointer-events: none; }
 
 /* --------------------------------------------------------------------------
    Responsive
