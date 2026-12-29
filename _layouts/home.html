@@ -1,14 +1,107 @@
 ---
 layout: default
 ---
-<section class="home-hero">
-  <a class="home-hero__brand" href="{{ '/' | relative_url }}">{{ site.title }}</a>
-  <div class="home-intro">
-    {{ content }}
-  </div>
-</section>
+<div class="home-pin">
+<div class="home-fold">
+  <section class="home-hero">
+    <a class="home-hero__brand" href="{{ '/' | relative_url }}">{{ site.title }}</a>
+    <div class="home-intro">
+      {{ content }}
+    </div>
+  </section>
 
-{% include author-band.html %}
+  {% include author-band.html %}
+
+  <div class="home-scroll" aria-hidden="true"><span class="home-scroll__arrow">&darr;</span></div>
+</div>
+</div>
+
+<script>
+  /* Scroll-linked fold: the title, intro and about band are pinned (sticky)
+     while they shrink together, via one scale factor --s, from filling the
+     screen to their normal size over one screen of scrolling. The .home-pin
+     wrapper is sized so the pin releases exactly when the shrink ends, after
+     which the page scrolls normally. Block comments + semicolons only:
+     production HTML compression puts this script on one line. */
+  (function () {
+    var pin = document.querySelector('.home-pin');
+    var fold = pin && pin.querySelector('.home-fold');
+    var hero = fold && fold.querySelector('.home-hero');
+    var intro = fold && fold.querySelector('.home-intro');
+    var band = fold && fold.querySelector('.about-band');
+    var cue = fold && fold.querySelector('.home-scroll');
+    if (!intro || !band) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    var DOCK = 88, big = 1, slack = 0, extras, foldH, view, dist, active = false, ticking = false;
+
+    function fits(avail) {
+      return hero.offsetHeight + band.offsetHeight + extras <= avail &&
+        intro.scrollWidth <= intro.clientWidth &&
+        band.scrollWidth - band.clientWidth <= slack * fold.style.getPropertyValue('--s') + 1;
+    }
+
+    function fit(avail, hi) {
+      var lo = 1;
+      for (var i = 0; i < 9; i++) {
+        var mid = (lo + hi) / 2;
+        fold.style.setProperty('--s', mid);
+        if (fits(avail)) lo = mid; else hi = mid;
+      }
+      fold.style.setProperty('--s', lo);
+      return lo;
+    }
+
+    function reset() {
+      pin.style.height = '';
+      fold.style.height = '';
+      fold.style.paddingBottom = '';
+      fold.style.removeProperty('--s');
+    }
+
+    function measure() {
+      reset();
+      foldH = fold.offsetHeight;
+      extras = foldH - hero.offsetHeight - band.offsetHeight;
+      /* the links' hover-wipe padding pokes out a couple of px at normal size */
+      slack = Math.max(band.scrollWidth - band.clientWidth, 0);
+      view = window.innerHeight - (parseFloat(getComputedStyle(fold).top) || 0);
+      active = view > foldH + DOCK;
+      pin.classList.toggle('is-scrolly', active);
+      if (!active) return;
+      dist = view;
+      pin.style.height = (dist + foldH) + 'px';
+      fold.style.height = view + 'px';
+      big = fit(view - DOCK, 8);
+      update();
+    }
+
+    function update() {
+      ticking = false;
+      if (!active) return;
+      var p = Math.min(Math.max(window.scrollY / dist, 0), 1);
+      if (cue) cue.style.opacity = Math.max(1 - p * 4, 0);
+      if (p >= 1) {
+        fold.style.height = foldH + 'px';
+        fold.style.paddingBottom = '';
+        fold.style.removeProperty('--s');
+        return;
+      }
+      var h = view + (foldH - view) * p;
+      var pad = DOCK * (1 - p);
+      fold.style.height = h + 'px';
+      fold.style.paddingBottom = pad + 'px';
+      fit(h - pad, big);
+    }
+
+    window.addEventListener('scroll', function () {
+      if (!ticking) { ticking = true; requestAnimationFrame(update); }
+    }, { passive: true });
+    window.addEventListener('resize', measure);
+    measure();
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(measure);
+  })();
+</script>
 
 <section class="home-writing">
   <div class="home-writing__label">Writings</div>

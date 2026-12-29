@@ -96,26 +96,22 @@ a { color: inherit; text-decoration: none; }
 
 .about-band {
   display: flex;
-  align-items: center;
-  gap: 1.5rem;
-  padding: 1.25rem 0;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.9em;
+  padding: 1.25em 0;
+  text-align: right;
   margin: 0 0 2.5rem;
-  border-top: 1px solid var(--line);
-  border-bottom: 1px solid var(--line);
+  /* sizes inside are in em off this, so --s (set by the homepage scroll
+     script) scales the whole band; the em values equal the old rem ones */
+  font-size: calc(1rem * var(--s, 1));
 }
-.about-band__avatar {
-  width: 76px;
-  height: 76px;
-  object-fit: cover;
-  border-radius: 3px;
-  flex: none;
-}
-.about-band__body { flex: 1 1 auto; min-width: 0; }
-.about-band__name { font-size: 1rem; font-weight: 700; }
-.about-band__pron { font-weight: 400; color: var(--muted); margin-left: 0.4rem; }
-.about-band__bio { color: var(--muted); font-size: 0.9rem; margin-top: 0.2rem; }
-.about-band__facts { color: var(--muted); font-size: 0.85rem; margin-top: 0.35rem; display: flex; flex-wrap: wrap; gap: 0.35rem 1rem; }
-.about-band__links { flex: none; display: flex; flex-wrap: wrap; gap: 1.25rem; font-size: 0.9rem; }
+.about-band__body { flex: 0 1 auto; min-width: 0; }
+.about-band__name { font-size: 1em; font-weight: 700; }
+.about-band__pron { font-weight: 400; color: var(--muted); margin-left: 0.4em; }
+.about-band__bio { color: var(--muted); font-size: 0.9em; margin-top: 0.222em; }
+.about-band__facts { color: var(--muted); font-size: 0.85em; margin-top: 0.412em; display: flex; flex-wrap: wrap; gap: 0.412em 1.176em; justify-content: flex-end; }
+.about-band__links { flex: none; display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 1.389em; font-size: 0.9em; }
 .about-band__links a:hover { background-size: 100% 100%; color: #fff; }
 
 /* --------------------------------------------------------------------------
@@ -150,6 +146,38 @@ a { color: inherit; text-decoration: none; }
 
 .container--home { padding-top: 1rem; }
 
+/* Title, intro + about band: pinned while they shrink together (one scale
+   factor, --s) from filling the screen to their normal size (driven by the script in _layouts/home.html). Without the script
+   this is just the normal stacked layout. */
+.home-fold {
+  position: sticky;
+  top: 1rem; /* the container's top padding, so it pins from the first pixel */
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.home-fold .about-band { margin-top: auto; }
+
+/* ↓ scroll cue, centred just above the dock (which sits 1.5rem + 52px up);
+   shown only while the scroll effect is active, faded out by the script. */
+.home-scroll {
+  display: none;
+  position: absolute;
+  left: 0;
+  right: 0;
+  text-align: center;
+  bottom: calc(1.5rem + 52px + 0.75rem);
+  font-size: 0.85rem;
+  color: var(--muted);
+  pointer-events: none;
+}
+.is-scrolly .home-scroll { display: block; }
+.home-scroll__arrow { display: inline-block; animation: home-scroll-nudge 1.6s ease-in-out infinite; }
+@keyframes home-scroll-nudge {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(0.3em); }
+}
+
 /* Same 3-column grid as the Writings cards, so the intro's left edge lines
    up with where the second card would start. */
 .home-hero {
@@ -162,7 +190,7 @@ a { color: inherit; text-decoration: none; }
 .home-hero__brand {
   grid-column: 1;
   justify-self: start; /* hug the text so the hover wipe covers only "khnguyxn" */
-  font-size: 1rem; /* 16px */
+  font-size: calc(1rem * var(--s, 1)); /* 16px; --s scales it on scroll */
   font-weight: 400;
   color: #000;
 }
@@ -170,7 +198,7 @@ a { color: inherit; text-decoration: none; }
 
 .home-intro {
   grid-column: 2 / 4;
-  font-size: 1.5rem; /* 24px */
+  font-size: calc(1.5rem * var(--s, 1)); /* 24px; --s scales it on scroll */
   line-height: 1.4;
   text-align: right;
 }
@@ -184,7 +212,7 @@ a { color: inherit; text-decoration: none; }
   font-size: 0.8rem;
   margin-bottom: 1rem;
 }
-.home-writing__label { color: #000; }
+.home-writing__label { color: #000; font-size: 1rem; }
 .listing__label { color: var(--muted); }
 
 /* --------------------------------------------------------------------------
@@ -371,6 +399,8 @@ mjx-container { line-height: normal; }
 .footer-brand { grid-column: 1 / 4; }
 .footer-brand p { color: var(--muted); margin: 0.75rem 0 0; max-width: 22ch; }
 .footer-col { grid-column: span 2; }
+/* start the first link column at 7 so the three columns end flush right */
+.footer-brand + .footer-col { grid-column: 7 / span 2; }
 .footer-col h3 { font-size: 0.75rem; font-weight: 500; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; margin: 0 0 0.9rem; }
 .footer-col ul { list-style: none; margin: 0; padding: 0; }
 .footer-col li { margin: 0.4rem 0; }
@@ -379,6 +409,9 @@ mjx-container { line-height: normal; }
   grid-column: 1 / 13; margin-top: 2rem; padding-top: 1.5rem;
   border-top: 1px solid var(--line-strong); color: var(--muted);
   display: flex; justify-content: space-between; flex-wrap: wrap; gap: 0.5rem;
+  /* indent the text to the start of grid column 7 (6 cols + 6 gaps = 50% + gap/2),
+     lining up with the first link column; the border still spans the full width */
+  padding-left: calc(50% + var(--gap) / 2);
 }
 
 /* --------------------------------------------------------------------------
@@ -470,17 +503,17 @@ mjx-container { line-height: normal; }
   .doc__media:empty { display: none; }
   .home-hero { grid-template-columns: 1fr; gap: 0.75rem; }
   .home-hero__brand, .home-intro { grid-column: 1; }
-  .about-band { flex-wrap: wrap; }
-  .about-band__links { flex-basis: 100%; }
   .footer-brand { grid-column: 1 / 7; }
   .footer-col { grid-column: span 3; }
+  .footer-brand + .footer-col { grid-column: 4 / span 3; }
+  .footer-legal { padding-left: calc(25% + var(--gap) / 4); } /* start of column 4 */
 }
 
 @media (max-width: 640px) {
   :root { --pad: 1.1rem; }
   .cards { grid-template-columns: 1fr; }
-  .about-band__avatar { width: 60px; height: 60px; }
-  .footer-brand, .footer-col { grid-column: 1 / 13; }
+  .footer-brand, .footer-col, .footer-brand + .footer-col { grid-column: 1 / 13; }
+  .footer-legal { padding-left: 0; }
   .dock, .menu-pop { width: calc(100% - 2rem); }
   .crumbs__date { display: none; }
 }
