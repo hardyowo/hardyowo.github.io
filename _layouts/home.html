@@ -36,9 +36,14 @@ layout: default
     var DOCK = 88, big = 1, slack = 0, extras, foldH, view, dist, active = false, ticking = false;
 
     function fits(avail) {
-      return hero.offsetHeight + band.offsetHeight + extras <= avail &&
+      return span() + extras <= avail &&
         intro.scrollWidth <= intro.clientWidth &&
         band.scrollWidth - band.clientWidth <= slack * fold.style.getPropertyValue('--s') + 1;
+    }
+
+    function span() {
+      return band.getBoundingClientRect().bottom - hero.getBoundingClientRect().top +
+        parseFloat(getComputedStyle(band).marginBottom);
     }
 
     function fit(avail, hi) {
@@ -62,7 +67,7 @@ layout: default
     function measure() {
       reset();
       foldH = fold.offsetHeight;
-      extras = foldH - hero.offsetHeight - band.offsetHeight;
+      extras = foldH - span();
       /* the links' hover-wipe padding pokes out a couple of px at normal size */
       slack = Math.max(band.scrollWidth - band.clientWidth, 0);
       view = window.innerHeight - (parseFloat(getComputedStyle(fold).top) || 0);

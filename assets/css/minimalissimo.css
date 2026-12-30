@@ -104,7 +104,9 @@ a { color: inherit; text-decoration: none; }
   line-height: 1.3em;
   padding: 1.25em 0;
   text-align: right;
-  margin: 0 0 2.5rem;
+  /* 12px + the 20px bottom padding = 32px, matching the intro-to-band gap;
+     scaled by --s like that gap */
+  margin: 0 0 calc(0.75rem * var(--s, 1));
   /* sizes inside are in em off this, so --s (set by the homepage scroll
      script) scales the whole band; the em values equal the old rem ones */
   font-size: calc(1rem * var(--s, 1));
@@ -158,7 +160,6 @@ a { color: inherit; text-decoration: none; }
   flex-direction: column;
   overflow: hidden;
 }
-.home-fold .about-band { margin-top: auto; }
 
 /* ↓ scroll cue, centred just above the dock (which sits 1.5rem + 52px up);
    shown only while the scroll effect is active, faded out by the script. */
@@ -187,7 +188,9 @@ a { color: inherit; text-decoration: none; }
   grid-template-columns: repeat(3, 1fr);
   column-gap: var(--gap);
   align-items: start;
-  margin: 0 0 2.5rem;
+  /* 12px + the band's 20px top padding = 32px, about one line of the intro;
+     scaled by --s so the gap keeps that proportion on the opening screen */
+  margin: 0 0 calc(0.75rem * var(--s, 1));
 }
 .home-hero__brand {
   grid-column: 1;

@@ -22,7 +22,7 @@ original Academic Pages / Minimal Mistakes styling.
   post date on the top-right.
 - **Navigation** — a floating pill docked at the bottom-centre (back-to-top · wordmark · menu);
   the menu button opens a pop-up list (Home / Writings / CV). Pure CSS, no JS.
-- **Home** — a hero with the wordmark in the left rail and a right-aligned 24px intro statement,
+- **Home** — a hero with the wordmark in the left rail and a justified 24px intro statement,
   followed by a horizontal author band and a grid of post cards.
 - **Posts** — the layout adapts to the content:
   - posts **with an image** (a front-matter `image:` or an `<img>` in the body) use the
